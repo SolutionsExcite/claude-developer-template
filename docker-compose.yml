@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  claude-workspace:
+    build: .
+    container_name: ultimate-claude-workspace
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - ./workspace:/workspace/projects
+      - ./.claude:/workspace/.claude
+    stdin_open: true
+    tty: true
+    command: claude
+
+# Usage:
+# 1. Set your API key: export ANTHROPIC_API_KEY='your-key'
+# 2. Run: docker-compose up
+# 3. All 116+ subagents are ready to use

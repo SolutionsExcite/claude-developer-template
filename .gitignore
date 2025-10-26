@@ -1,0 +1,133 @@
+# Enterprise Claude Code Orchestration System
+# .gitignore - Exclude secrets, logs, temp files, and generated artifacts
+
+# ============================================
+# Secrets and Sensitive Files (CRITICAL)
+# ============================================
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+secrets/
+**/secrets/**
+credentials.json
+api-keys.txt
+anthropic-api-key.txt
+
+# Claude Code local settings (user-specific)
+.claude/settings.local.json
+.claude/.session
+.claude/.cache
+
+# ============================================
+# Logs and Runtime Data
+# ============================================
+logs/
+*.log
+*.jsonl
+audit.jsonl
+metrics.jsonl
+*.log.*
+
+# Runtime state
+data/state/
+*.pid
+*.sock
+
+# Output and temporary files
+output/
+tmp/
+temp/
+*.tmp
+
+# ============================================
+# Development and Testing
+# ============================================
+# Test data (generated during tests)
+tests/integration/test-data/
+tests/e2e/test-output/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Node (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ============================================
+# IDE and Editor Files
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Docker
+# ============================================
+*.tar
+*.tar.gz
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# Git Submodules (keep submodule directory but ignore contents)
+# ============================================
+# Note: Submodules are tracked via .gitmodules, but we may want to
+# ignore the actual cloned content in some workflows
+# Uncomment if needed:
+# subagent-library/awesome-claude-code-subagents/*
+
+# ============================================
+# Backup Files
+# ============================================
+*.bak
+*.backup
+*.old
+*~
+
+# ============================================
+# Documentation Build Artifacts
+# ============================================
+site/
+docs/_build/
+docs/.doctrees/
+
+# ============================================
+# Keep Empty Directories (via .gitkeep)
+# ============================================
+# Don't ignore .gitkeep files
+!.gitkeep
+!**/.gitkeep

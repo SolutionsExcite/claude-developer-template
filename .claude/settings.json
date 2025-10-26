@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "ultimate-claude-code-workspace",
+    "root": ".",
+    "description": "Production-ready Claude Code workspace with ALL 116+ expert subagents from awesome-claude-code-subagents pre-installed and ready to use"
+  },
+  "agents": {
+    "discovery": {
+      "paths": [".claude/agents"],
+      "autoLoad": true
+    }
+  },
+  "tools": {
+    "allowlist": [
+      {
+        "tool": "bash",
+        "patterns": ["*"]
+      },
+      {
+        "tool": "file_operations",
+        "patterns": ["*"]
+      }
+    ],
+    "denylist": [
+      {
+        "tool": "*",
+        "patterns": [
+          "**/.env",
+          "**/*.key",
+          "**/*.pem",
+          "**/secrets/**/*"
+        ]
+      }
+    ]
+  },
+  "env": {
+    "PROJECT_ROOT": "${CLAUDE_PROJECT_DIR}",
+    "SUBAGENT_COUNT": "116+",
+    "SUBAGENT_LIBRARY": "${CLAUDE_PROJECT_DIR}/subagent-library/awesome-claude-code-subagents"
+  },
+  "outputStyle": "Concise"
+}

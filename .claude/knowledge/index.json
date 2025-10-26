@@ -1,0 +1,225 @@
+{
+  "version": "1.0",
+  "description": "Knowledge domain index for token-efficient documentation retrieval",
+  "index_created": "2025-10-24",
+  "total_domains": 8,
+
+  "domains": {
+    "setup": {
+      "title": "Project Setup & Initialization",
+      "files": [
+        "CLAUDE.md",
+        "README.md"
+      ],
+      "estimated_tokens": 2800,
+      "cache_priority": "high",
+      "keywords": [
+        "setup",
+        "install",
+        "initialize",
+        "quick start",
+        "getting started",
+        "onboarding"
+      ]
+    },
+
+    "templates": {
+      "title": "Template Selection & Management",
+      "files": [
+        "docs/template-guide.md",
+        "templates/orchestration-project/template-config.json",
+        "templates/minimal-project/template-config.json"
+      ],
+      "estimated_tokens": 1500,
+      "cache_priority": "high",
+      "keywords": [
+        "template",
+        "initialize project",
+        "create project",
+        "choose template",
+        "project type"
+      ]
+    },
+
+    "subagents": {
+      "title": "Subagent Catalog & Installation",
+      "files": [
+        "docs/subagent-catalog.md",
+        "subagent-library/awesome-claude-code-subagents/README.md"
+      ],
+      "estimated_tokens": 2000,
+      "cache_priority": "medium",
+      "keywords": [
+        "subagent",
+        "agent",
+        "add subagent",
+        "install subagent",
+        "list subagents",
+        "available subagents"
+      ]
+    },
+
+    "configuration": {
+      "title": "Configuration & Settings",
+      "files": [
+        "docs/configuration.md",
+        ".claude/settings.json"
+      ],
+      "estimated_tokens": 1200,
+      "cache_priority": "medium",
+      "keywords": [
+        "config",
+        "configuration",
+        "settings",
+        "permissions",
+        "tool allowlist",
+        "environment variables"
+      ]
+    },
+
+    "workflows": {
+      "title": "Workflow Patterns & Orchestration",
+      "files": [
+        "docs/workflows/orchestration-patterns.md",
+        "docs/workflows/error-handling.md",
+        "docs/workflows/multi-agent-coordination.md"
+      ],
+      "estimated_tokens": 1800,
+      "cache_priority": "low",
+      "keywords": [
+        "workflow",
+        "orchestration",
+        "pattern",
+        "coordination",
+        "multi-agent",
+        "error handling"
+      ]
+    },
+
+    "best-practices": {
+      "title": "Best Practices & Guidelines",
+      "files": [
+        "docs/guides/best-practices.md",
+        "docs/guides/security-hardening.md",
+        "docs/guides/token-optimization.md",
+        "docs/guides/performance-tuning.md"
+      ],
+      "estimated_tokens": 2200,
+      "cache_priority": "low",
+      "keywords": [
+        "best practice",
+        "guideline",
+        "security",
+        "optimization",
+        "performance",
+        "token efficiency"
+      ]
+    },
+
+    "deployment": {
+      "title": "Deployment & Operations",
+      "files": [
+        "docs/operations/deployment.md",
+        "docs/operations/monitoring.md"
+      ],
+      "estimated_tokens": 1500,
+      "cache_priority": "low",
+      "keywords": [
+        "deploy",
+        "deployment",
+        "production",
+        "monitoring",
+        "operations",
+        "CI/CD"
+      ]
+    },
+
+    "troubleshooting": {
+      "title": "Troubleshooting & Support",
+      "files": [
+        "docs/operations/troubleshooting.md"
+      ],
+      "estimated_tokens": 1000,
+      "cache_priority": "medium",
+      "keywords": [
+        "troubleshoot",
+        "problem",
+        "error",
+        "issue",
+        "debug",
+        "fix",
+        "help"
+      ]
+    }
+  },
+
+  "template_specific_domains": {
+    "orchestration-project": {
+      "domains": [
+        {
+          "title": "Orchestration Setup",
+          "files": [
+            "templates/orchestration-project/docs/README.md",
+            "templates/orchestration-project/docs/getting-started.md"
+          ],
+          "estimated_tokens": 800
+        },
+        {
+          "title": "Orchestration Patterns",
+          "files": [
+            "templates/orchestration-project/docs/workflows/orchestration-patterns.md"
+          ],
+          "estimated_tokens": 1200
+        },
+        {
+          "title": "Orchestration Deployment",
+          "files": [
+            "templates/orchestration-project/docs/deployment.md"
+          ],
+          "estimated_tokens": 1000
+        }
+      ]
+    }
+  },
+
+  "retrieval_strategies": {
+    "exact_match": {
+      "description": "Load specific domain when keywords match",
+      "example": "User asks about 'configuration' → Load 'configuration' domain"
+    },
+    "multi_domain": {
+      "description": "Load multiple related domains for complex queries",
+      "example": "User asks about 'deploy orchestration project' → Load 'deployment' + 'orchestration-project'"
+    },
+    "progressive_loading": {
+      "description": "Start with minimal context, load more as needed",
+      "example": "User asks general question → Load 'setup' (2.8k tokens), then drill down if needed"
+    }
+  },
+
+  "usage_metrics": {
+    "baseline_full_docs_tokens": 30900,
+    "average_domain_tokens": 1625,
+    "typical_session_domains": 3,
+    "expected_session_tokens": 4875,
+    "efficiency_gain_percent": 84.2
+  },
+
+  "cache_strategy": {
+    "high_priority": [
+      "setup",
+      "templates"
+    ],
+    "medium_priority": [
+      "subagents",
+      "configuration",
+      "troubleshooting"
+    ],
+    "low_priority": [
+      "workflows",
+      "best-practices",
+      "deployment"
+    ],
+    "cache_ttl_seconds": 3600
+  }
+}
